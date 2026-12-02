@@ -50,6 +50,24 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_static_months_and_sitemap_match_the_saved_region(self):
+        from calendar import month_name
+        import xml.etree.ElementTree as ET
+        build(self.root)
+        site=self.root/'dist'
+        captured=json.loads((self.root/'data/current.json').read_text())
+        rows=[row for row in captured['records'] if row['area']=='winnipeg' and row['quality']=='research' and not row['captive']]
+        html=(site/'regions/winnipeg/index.html').read_text()
+        self.assertIn(f'{len(rows):,} were research grade',html)
+        self.assertIn('Winnipeg, Manitoba',html)
+        self.assertIn('area=winnipeg&amp;compare=edmonton',html)
+        for month in range(1,13):
+            self.assertIn('month='+str(month)+'">'+month_name[month]+'</a>',html)
+        urls={e.text for e in ET.parse(site/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        self.assertEqual(len(urls),2+len(captured['areas']))
+        for key in captured['areas']:
+            self.assertIn('https://coolcode.ca/mushroomcalendar/regions/'+key+'/',urls)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

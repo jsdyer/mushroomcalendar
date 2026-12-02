@@ -8,6 +8,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from regions import region_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -16,7 +17,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or set(tool) - {"result_directory","use_cases"} != required:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -52,9 +53,9 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
-        from collect import validate
+        from collect import AREAS, validate
         import gzip, hashlib
-        payload = validate(json.loads((root / "data/current.json").read_text()))
+        payload = validate(json.loads((root / "data/current.json").read_text()), required_areas=AREAS)
         history = json.loads((root / "data/history.json").read_text())
         if not history: raise ValueError("Missing capture history")
         for entry in history:
@@ -65,6 +66,7 @@ def build(root=ROOT):
             validate(json.loads(raw))
         shutil.copytree(root / "data", stage / "data")
         shutil.copytree(root / "archive", stage / "archive")
+        region_pages(stage, tool, payload)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():

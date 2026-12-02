@@ -25,3 +25,13 @@ class CollectionTests(unittest.TestCase):
  def test_duplicate_source_id_is_rejected(self):
   payload=json.loads((ROOT/'data/current.json').read_text());payload['records'].append(copy.deepcopy(payload['records'][0]))
   with self.assertRaisesRegex(ValueError,'Duplicate'):validate(payload)
+
+class CaptureScopeTests(unittest.TestCase):
+ def test_old_capture_preserves_its_two_regions_and_cannot_satisfy_the_new_collection(self):
+  from collect import AREAS
+  first=json.loads((ROOT/'data/history.json').read_text())[0]
+  original=json.loads(gzip.decompress((ROOT/first['file']).read_bytes()))
+  self.assertEqual(set(original['areas']),{'langley','halifax'})
+  validate(original)
+  with self.assertRaisesRegex(ValueError,'required regions'):
+   validate(original,required_areas=AREAS)

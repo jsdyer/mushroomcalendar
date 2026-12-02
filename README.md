@@ -1,9 +1,9 @@
 # Mushroom Calendar
 
-A static field notebook of public iNaturalist fungi observations around Langley, British Columbia and Halifax, Nova Scotia. Compare the seasonal rhythm of three complete years, inspect identification quality and licences, and follow individual records back to their contributors.
+A static field notebook of public iNaturalist fungi observations around Langley (BC), Edmonton (AB), Winnipeg (MB), London (ON) and Halifax (NS). Compare the seasonal rhythm of three complete years, inspect identification quality and licences, and follow individual records back to their contributors.
 
 <!-- coolcode:guide -->
-Start with research-grade observations, compare the monthly share on each coast, then select a month or taxon to inspect its records. The 2023–2025 calendar describes observation activity, not abundance, edibility or a forecast; obscured records have month-only dates and never appear on the map.
+Choose a primary region and a comparison region to see each month’s share of research-grade wild observations. Select a month to inspect records and contributor attribution for your primary region. Older captures retain the areas covered at the time. Obscured observations have month-only dates and stay off the map.
 <!-- /coolcode:guide -->
 
 ## Coverage and interpretation
@@ -14,6 +14,9 @@ The public `/v1/observations` endpoint is queried for kingdom Fungi (`taxon_id=4
 |---|---:|---:|---:|---:|
 | Langley, BC | 49.02 | −122.80 | 49.20 | −122.52 |
 | Halifax, NS | 44.56 | −63.70 | 44.74 | −63.45 |
+| Edmonton, AB | 53.46 | −113.62 | 53.60 | −113.39 |
+| Winnipeg, MB | 49.82 | −97.24 | 49.97 | −97.05 |
+| London, ON | 42.92 | −81.35 | 43.07 | −81.17 |
 
 These are fixed regional rectangles including neighbouring communities, not administrative boundaries. Bounding-box searches use publicly available coordinates; obscured locations may be assigned to a neighbouring area. Private and locationless records cannot be represented by this geographic query. Each snapshot includes exact request URLs, initial source totals, returned/included counts, skipped invalid counts, page receipts and SHA-256 response hashes. Full-query completeness concerns those filters only. The API does not provide a transactional snapshot, so edits during collection can affect counts; mismatches fail validation checks before deployment.
 
@@ -40,6 +43,10 @@ The data window intentionally remains 2023–2025. Weekly rechecks incorporate l
 
 GitHub Actions runs **Sundays at 08:23 UTC**, on manual dispatch, and for source changes. Scheduled/manual main-branch runs collect; pushes and pull requests validate/build saved data offline. Node, Python and CI Chromium checks run before committing a new capture or publishing Pages. Failed collections or checks leave the deployed site unchanged. Optional `HEALTHCHECKS_PING_URL` provides start/success/failure pings if configured. GitHub may suspend schedules after repository inactivity; the app's dates remain visible. No API key is needed.
 
+## Regional calendars
+
+[Browse the five region calendars](https://coolcode.ca/mushroomcalendar/regions/). The directory distinguishes total licensed records from the default wild, research-grade subset. Each region has a 12-month table split by year, its most frequently recorded taxa, source bounds and a link back to the original query. Calendar pages are built offline from the same snapshot as the interactive explorer. Example [compare Winnipeg with Edmonton](https://coolcode.ca/mushroomcalendar/?area=winnipeg&compare=edmonton). Individual months can also be opened with a month number from 1 through 12. The interactive region selectors follow the chosen capture, so the two original areas remain available in the November archives. The first five-region capture includes newly covered areas in its added-record count. The weekly job checks all five rectangles.
+
 ## Development
 
 ```sh
@@ -48,7 +55,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 ```
 
-The default builder is offline, validates current and retained data, verifies archive hashes, and publishes only `web/`, `data/` and `archive/` to `dist/`. It preserves the last output when validation fails. `data/index.json` is a small freshness/coverage probe for the CoolCode hub. CI runs `tests/browser_smoke.py` at a project subpath, checking filters, weekly charts, archive loading, CSV, safe text and mobile overflow. No runtime or build dependencies beyond Python standard library and browser JavaScript are required. Playwright is test-only. Never commit `dist/`.
+The default builder is offline, validates current and retained data, verifies archive hashes, and stages the web assets, source snapshots, regional HTML calendars and project sitemap in `dist/`. It preserves the last output when validation fails. `data/index.json` is a small freshness/coverage probe for the CoolCode hub. CI runs `tests/browser_smoke.py` at a project subpath, checking filters, weekly charts, archive loading, CSV, safe text and mobile overflow. No runtime or build dependencies beyond Python standard library and browser JavaScript are required. Playwright is test-only. Never commit `dist/`.
 
 Related: [Museum Drawer](https://coolcode.ca/museumdrawer/) · [Fossil Neighbours](https://coolcode.ca/fossilneighbours/).
 

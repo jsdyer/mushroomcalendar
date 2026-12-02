@@ -1,14 +1,22 @@
 {
   "id": "mushroomcalendar",
   "title": "Mushroom Calendar",
-  "description": "Explore when local fungi were observed around Langley and Halifax, with seasonal patterns, quality filters and a privacy-conscious map.",
+  "description": "Compare fungi observations around Langley, Edmonton, Winnipeg, London and Halifax by month, week and taxon, then inspect the source records.",
   "category": "places",
   "tags": [
     "fungi",
     "inaturalist",
     "seasons",
     "langley",
-    "halifax"
+    "halifax",
+    "edmonton",
+    "winnipeg",
+    "london ontario",
+    "alberta",
+    "manitoba",
+    "ontario",
+    "british columbia",
+    "nova scotia"
   ],
   "icon": "calendar-days",
   "url": "/mushroomcalendar/",
@@ -17,7 +25,41 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Public iNaturalist fungi observations from 2023–2025 in fixed Langley and Halifax areas, rechecked weekly with retained captures.",
-    "cadence": "Weekly"
-  }
+    "detail": "Licensed iNaturalist fungi observations from 2023–2025 in five fixed Canadian areas are rechecked weekly, with retained captures.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "label": "Source checked",
+        "url": "https://coolcode.ca/mushroomcalendar/data/index.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "licensed observations"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "regions/",
+    "title": "Fungi observation calendars by region"
+  },
+  "use_cases": [
+    {
+      "path": "regions/edmonton/",
+      "title": "Monthly fungi observations near Edmonton, Alberta"
+    },
+    {
+      "path": "regions/winnipeg/",
+      "title": "Monthly fungi observations near Winnipeg, Manitoba"
+    },
+    {
+      "path": "regions/london/",
+      "title": "Monthly fungi observations near London, Ontario"
+    }
+  ]
 }

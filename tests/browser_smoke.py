@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import shutil,tempfile,threading
+import os,shutil,tempfile,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -15,7 +15,7 @@ def main():
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=temporary));threading.Thread(target=server.serve_forever,daemon=True).start()
   try:
    with sync_playwright() as p:
-    browser=p.chromium.launch();page=browser.new_page(viewport={'width':1440,'height':1080});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"));page=browser.new_page(viewport={'width':1440,'height':1080});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(f'http://127.0.0.1:{server.server_port}/mushroomcalendar/');page.wait_for_function("document.querySelector('#stat-count').textContent !== '—'")
     assert page.locator('#records tr').count()>0
     assert page.locator('#map circle').count()>0
@@ -27,8 +27,22 @@ def main():
     page.locator('#reset').click()
     with page.expect_download() as result:page.locator('#download').click()
     assert result.value.suggested_filename.endswith('.csv')
+    base=f'http://127.0.0.1:{server.server_port}/mushroomcalendar/'
+    page.goto(base+'?area=winnipeg&compare=edmonton&month=9')
+    page.wait_for_function("document.querySelector('#peer-legend').textContent==='Edmonton, AB'")
+    assert page.locator('#region-title').inner_text()=='Winnipeg, MB'
+    assert page.locator('#area option').count()==5 and page.locator('#peer option').count()==4
+    assert 'Sep' in page.locator('#active-filters').inner_text()
+    count=int(page.locator('#stat-count').inner_text().replace(',',''))
+    assert count>0
+    page.locator('#peer').select_option('london')
+    assert 'London, ON' in page.locator('#chart-summary').inner_text()
+    assert int(page.locator('#stat-count').inner_text().replace(',','')) == count
+    assert page.locator('#map circle').count()>0
     options=page.locator('#snapshot option').evaluate_all('(items)=>items.map(x=>x.value)');page.locator('#snapshot').select_option(options[-1]);page.wait_for_function("!document.querySelector('#snapshot').disabled")
     assert page.locator('#error').is_hidden()
+    assert page.locator('#area option').count()==2 and page.locator('#peer option').count()==1
+    assert page.locator('#region-title').inner_text()=='Langley, BC'
     page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844})
     page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
@@ -37,6 +51,15 @@ def main():
         className:typeof el.className==='string'?el.className:'',right:el.getBoundingClientRect().right}))
         .filter(el=>el.right>innerWidth+1).slice(0,20)})""")
     assert geometry['document']<=geometry['viewport'],geometry
+    public=browser.new_context(java_script_enabled=False,viewport={'width':360,'height':800})
+    guide=public.new_page()
+    guide.goto(base)
+    guide.get_by_role('link',name='Browse the regional calendars').click()
+    guide.get_by_role('link',name='London, Ontario').click()
+    assert 'London, Ontario' in guide.locator('h1').inner_text()
+    assert guide.locator('table').first.locator('tbody tr').count()==12
+    assert guide.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    public.close()
     assert not errors,errors;browser.close()
    print('Browser checks passed: source data, filters, seasons, privacy map, CSV, archives and mobile subpath')
   finally:server.shutdown()
