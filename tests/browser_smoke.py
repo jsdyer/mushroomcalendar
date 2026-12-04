@@ -20,6 +20,19 @@ def main():
     assert page.locator('#records tr').count()>0
     assert page.locator('#map circle').count()>0
     assert 'complete selected queries' in page.locator('#snapshot-status').inner_text()
+    page.set_viewport_size({'width':320,'height':760})
+    page.locator('[data-search="turkey tail"]').click()
+    assert 'turkey tail' in page.locator('#scope').inner_text()
+    assert int(page.locator('#stat-count').inner_text().replace(',',''))>0
+    page.locator('#swap').click()
+    assert page.locator('#area').input_value()=='langley'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('[data-first=london]').click()
+    assert 'Apr' in page.locator('#readout').inner_text()
+    page.locator('#all-months').click()
+    assert page.locator('#all-months').is_hidden()
+    page.locator('[data-first=langley]').click()
+    page.set_viewport_size({'width':1440,'height':1080})
     page.locator('#area').select_option('halifax');assert page.locator('#region-title').inner_text()=='Halifax, NS'
     page.locator('#resolution').select_option('week');assert 'Obscured month-only records are excluded' in page.locator('#chart-summary').inner_text()
     page.locator('#resolution').select_option('month');page.locator('#month-buttons button').nth(9).click();assert 'Oct' in page.locator('#active-filters').inner_text()
@@ -41,6 +54,7 @@ def main():
     assert page.locator('#map circle').count()>0
     options=page.locator('#snapshot option').evaluate_all('(items)=>items.map(x=>x.value)');page.locator('#snapshot').select_option(options[-1]);page.wait_for_function("!document.querySelector('#snapshot').disabled")
     assert page.locator('#error').is_hidden()
+    assert page.locator('[data-first=london]').is_hidden()
     assert page.locator('#area option').count()==2 and page.locator('#peer option').count()==1
     assert page.locator('#region-title').inner_text()=='Langley, BC'
     page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)

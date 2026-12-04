@@ -3,8 +3,10 @@
 A static field notebook of public iNaturalist fungi observations around Langley (BC), Edmonton (AB), Winnipeg (MB), London (ON) and Halifax (NS). Compare the seasonal rhythm of three complete years, inspect identification quality and licences, and follow individual records back to their contributors.
 
 <!-- coolcode:guide -->
-Choose a primary region and a comparison region to see each month’s share of research-grade wild observations. Select a month to inspect records and contributor attribution for your primary region. Older captures retain the areas covered at the time. Obscured observations have month-only dates and stay off the map.
+Try turkey tail on both coasts. Choose a month to see counts and percentages for both areas. The map, common names and source records follow the first area. Swap areas to see the other side.
 <!-- /coolcode:guide -->
+
+The four example buttons reset filters within the selected saved edition. Only examples with both areas present appear. The search treats spaces and punctuation alike, so “turkey tail” also finds “turkey-tail”. Peak cards and chart bars use all months matching the filters. Selecting a month narrows the detailed results. Switching to weekly view clears the month and grid selection.
 
 ## Coverage and interpretation
 

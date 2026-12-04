@@ -3,3 +3,21 @@
 .region-comparison{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.region-comparison label{font-weight:650;font-size:.9rem}.region-comparison select{max-width:100%}.region-comparison .legend{flex-wrap:wrap}.legend b{font:inherit}
 .regional-guide{max-width:68rem;margin:auto;padding:clamp(1rem,3vw,2rem)}.regional-guide h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}.regional-guide a,.subintro a{color:#31583e;text-decoration:underline;text-underline-offset:.17em}.regional-guide .panel{margin:1rem 0}.regional-guide table{width:100%;min-width:0}.regional-guide th,.regional-guide td{padding:.45rem .55rem;vertical-align:top}.regional-guide th{text-align:left}.regional-guide table a{font-weight:600}.regional-guide p{max-width:82ch;line-height:1.55}.regional-guide .grid-scroll{overflow-x:auto}
 @media(max-width:600px){.regional-guide .panel{padding:.8rem}.regional-guide td,.regional-guide th{padding:.35rem .22rem;font-size:.79rem}}
+[hidden]{display:none!important}
+.hero{grid-template-columns:minmax(0,1fr) 180px;padding:1.5rem 0;gap:1rem}.hero h1{font-size:clamp(2.35rem,6vw,4.7rem);margin:.3rem 0;letter-spacing:-.045em}.hero .intro{font-size:clamp(1.12rem,2vw,1.45rem);margin:.6rem 0}.hero .subintro{max-width:74ch;margin:.4rem 0}
+#examples,.jumps,.pair{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#examples{margin-top:1rem;font-size:.87rem}#examples button,.pair button,.jumps button{background:#fffef9;border:1px solid #9ba995;color:#233f2b;border-radius:5px;padding:.58rem .7rem;font:inherit}
+#examples button:hover,.pair button:hover,.jumps button:hover{background:#e1ead7}
+.pair{align-items:end;background:#e9eddb;padding:1rem;border-radius:.6rem}.pair label{font-weight:650;flex:1;min-width:11rem}.pair select{display:block;width:100%;margin-top:.3rem;font-size:1rem}
+.workspace{margin-top:1rem}.statusbar{margin:1rem 0}#seasons,#selection,#observations{scroll-margin-top:1rem}
+#peaks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0}
+.side-0{--series:#365c3c}.side-1{--series:#b45c35}
+.peak{border-left:5px solid var(--series);padding:.65rem .85rem;background:#f2f3e9;line-height:1.45;font-size:.87rem}.peak strong{display:block;font-size:1.2rem}
+.month-buttons{margin:.6rem 0;gap:2px}.month-buttons button{background:#f3f4ed;padding:.3rem 0;font:600 .87rem/1.4 system-ui;color:#20372a}
+.month-buttons button:hover{outline:2px solid #365c3c}.month-buttons button[aria-pressed=true]{background:#ffe3ad;color:#442606;outline:2px solid #925e21}
+.bars{height:8rem;display:flex;align-items:end;justify-content:center;gap:6%;border-bottom:1px solid #778374;margin-bottom:.25rem}.bars i{width:31%;background:var(--series)}
+#readout{font-weight:650;font-size:.96rem;line-height:1.5}.jumps{font-size:.89rem;gap:1rem}#selection{margin:1.5rem 0}
+@media(max-width:760px){.hero{display:block}.fungus-art{display:none}.pair label{min-width:100%;font-size:.9rem}.pair button{order:3}.peak{font-size:.8rem;padding:.45rem}.peak strong{font-size:1rem}.month-buttons{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.bars{height:4rem}.region-comparison{margin:.5rem 0}.season-chart{overflow:auto}.season-chart svg{min-width:620px}.filters select,.filters input{font-size:1rem}}
+#scope{overflow-wrap:anywhere}
+@media(max-width:520px){header{gap:.7rem;flex-wrap:wrap}header nav{flex-wrap:wrap}.filters label:has(#search){grid-column:1/-1}#seasons .section-heading{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){.filters{grid-template-columns:minmax(0,1fr)}}

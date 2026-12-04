@@ -1,7 +1,7 @@
 {
   "id": "mushroomcalendar",
   "title": "Mushroom Calendar",
-  "description": "Compare fungi observations around Langley, Edmonton, Winnipeg, London and Halifax by month, week and taxon, then inspect the source records.",
+  "description": "See which months had the most fungi sightings in five Canadian areas. Compare two places, then open a month to explore the map and individual observations.",
   "category": "places",
   "tags": [
     "fungi",
@@ -16,7 +16,10 @@
     "manitoba",
     "ontario",
     "british columbia",
-    "nova scotia"
+    "nova scotia",
+    "mushrooms",
+    "turkey tail",
+    "lichens"
   ],
   "icon": "calendar-days",
   "url": "/mushroomcalendar/",
@@ -25,7 +28,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Licensed iNaturalist fungi observations from 2023–2025 in five fixed Canadian areas are rechecked weekly, with retained captures.",
+    "detail": "Licensed iNaturalist fungi observations from 2023\u20132025 in five fixed Canadian areas are rechecked weekly, with retained captures.",
     "cadence": "Weekly",
     "probes": [
       {
