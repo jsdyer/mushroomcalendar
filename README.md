@@ -6,6 +6,8 @@ A static field notebook of public iNaturalist fungi observations around Langley 
 Try turkey tail on both coasts. Choose a month to see counts and percentages for both areas. The map, common names and source records follow the first area. Swap areas to see the other side.
 <!-- /coolcode:guide -->
 
+The observation date can precede a fungi identification by months. Save the capture date and observation IDs when comparing a project. The public record doesn’t show when each sighting first matched the project’s fungi filter. [Why 57 of 62 Halifax sightings depend on when you check](https://coolcode.ca/field-notes/halifax-fungi-and-rain/#snapshot).
+
 The four example buttons reset filters within the selected saved edition. Only examples with both areas present appear. The search treats spaces and punctuation alike, so “turkey tail” also finds “turkey-tail”. Peak cards and chart bars use all months matching the filters. Selecting a month narrows the detailed results. Switching to weekly view clears the month and grid selection.
 
 ## Coverage and interpretation
